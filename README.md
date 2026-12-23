@@ -1,2 +1,0 @@
-# pradeep-portfolio
-pradeep-portfolio
