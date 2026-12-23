@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E. Pradeep · Cloud &amp; DevOps Engineer</title>
+<meta name="claude:search" content="Portfolio for E. Pradeep, a Chennai cloud and DevOps engineer. Shows AWS, Terraform, Kubernetes and CI/CD projects, experience, skills and certifications, with animated developer, DevOps engineer, pipeline and Kubernetes architecture illustrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --surface: #0c0c0c;
+    --surface-2: #141414;
+    --line: #222;
+    --text: #f5f5f5;
+    --muted: #9a9a9a;
+    --red: #ef2b2d;
+    --yellow: #ffd60a;
+    --green: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .wordmark { font-weight: 900; letter-spacing: -0.5px; font-size: 18px; }
+  .wordmark span { color: var(--red); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px;
+    font-weight: 700; font-size: 14px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+    transition: border-color .2s, color .2s, background .2s, transform .2s;
+  }
+  .btn:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+  .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.primary:hover { background: #ff4b4d; border-color: #ff4b4d; color: #fff; }
+
+  /* Hero */
+  .hero { padding: 110px 0 90px; position: relative; overflow: hidden; }
+  .hero::after {
+    content: ""; position: absolute; right: -120px; top: -120px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(239,43,45,0.35), transparent 70%);
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform: translate(-80px, 60px) scale(1.15); } }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--yellow); border: 1px solid rgba(255,214,10,0.35); padding: 6px 12px; border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.04; font-weight: 900; letter-spacing: -2px; }
+  h1 .accent { color: var(--red); }
+  .lede { margin-top: 26px; max-width: 580px; color: var(--muted); font-size: 18px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .hero-figure { width: 100%; max-width: 440px; justify-self: center; }
+  .facts {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    margin-top: 72px; position: relative; z-index: 1;
+  }
+  .fact { background: var(--surface); padding: 24px; }
+  .fact strong { display: block; font-size: 28px; font-weight: 900; }
+  .fact small { color: var(--muted); font-size: 13px; }
+
+  /* Entrance animations */
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+  .hero-in { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
+  .reveal:not(.in) { opacity: 0; }
+  .reveal.in { animation: rise .8s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
+  .job.reveal.in::before { animation: pop .5s ease backwards; animation-delay: var(--d, 0s); }
+  @keyframes pop { from { transform: scale(0); } }
+
+  /* Ticker */
+  .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-track { display: inline-flex; gap: 48px; font-weight: 800; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); animation: slide 30s linear infinite; will-change: transform; }
+  .ticker-track span:nth-child(3n) { color: var(--red); }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 110px 0; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+  h2 { font-size: clamp(32px, 4.5vw, 52px); font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin-bottom: 16px; }
+  .sub { color: var(--muted); max-width: 640px; margin-bottom: 56px; }
+
+  /* About */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .split p.body { color: var(--muted); font-size: 17px; margin-bottom: 18px; }
+  .strengths { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .strengths div { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--surface); font-weight: 600; font-size: 14px; }
+  .strengths small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; margin-top: 2px; }
+  .figure { width: 100%; height: auto; display: block; }
+
+  /* Projects */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 32px; display: flex; flex-direction: column; min-height: 300px;
+    transition: border-color .25s, transform .25s;
+  }
+  .card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+  .card .num { font-size: 13px; font-weight: 800; color: var(--yellow); letter-spacing: 1px; }
+  .card h3 { font-size: 24px; font-weight: 800; margin: 18px 0 12px; letter-spacing: -0.5px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card ul { list-style: none; display: grid; gap: 8px; margin-top: 14px; flex: 1; }
+  .card li { color: var(--muted); font-size: 14px; padding-left: 18px; position: relative; }
+  .card li::before { content: "–"; position: absolute; left: 0; color: var(--red); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+  .link { margin-top: 20px; font-weight: 700; font-size: 14px; }
+  .link:hover { color: var(--red); }
+
+  /* CI/CD flow */
+  .cicd { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .flow-wrap { overflow-x: auto; padding: 8px 0 12px; }
+  .flow {
+    position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+    min-width: 860px; padding: 20px 28px 0;
+  }
+  .flow::before {
+    content: ""; position: absolute; left: 28px; right: 28px; top: 52px; height: 2px;
+    background: linear-gradient(90deg, var(--line), #333, var(--line));
+  }
+  .flow-dot {
+    position: absolute; top: 52px; left: 70px; width: 12px; height: 12px; margin-top: -6px;
+    border-radius: 50%; background: var(--red); box-shadow: 0 0 16px var(--red);
+    animation: travel 7s linear infinite;
+  }
+  @keyframes travel { from { left: 70px; } to { left: calc(100% - 82px); } }
+  .node { position: relative; width: 96px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .node .n {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--bg); border: 2px solid var(--line);
+    font-weight: 800; font-size: 15px; color: var(--muted);
+    animation: lit 7s linear infinite;
+    animation-delay: calc(var(--i) * 1.1667s);
+  }
+  @keyframes lit {
+    0% { border-color: var(--line); color: var(--muted); box-shadow: none; }
+    2% { border-color: var(--yellow); color: var(--yellow); box-shadow: 0 0 24px rgba(255,214,10,.45); }
+    16% { border-color: var(--yellow); color: var(--yellow); box-shadow: 0 0 24px rgba(255,214,10,.45); }
+    26%, 100% { border-color: var(--line); color: var(--muted); box-shadow: none; }
+  }
+  .node b { display: block; margin-top: 14px; font-size: 15px; font-weight: 800; }
+  .node small { color: var(--muted); font-size: 13px; }
+  .flow-caption { margin-top: 28px; color: var(--muted); font-size: 14px; max-width: 720px; }
+
+  /* Skills */
+  .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-box { border: 1px solid var(--line); border-radius: 20px; padding: 28px; background: var(--bg); }
+  .skill-box h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--yellow); margin-bottom: 16px; }
+  .skill-box ul { list-style: none; display: grid; gap: 9px; }
+  .skill-box li { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; }
+  .skill-box li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+
+  /* Experience */
+  .timeline { display: grid; border-left: 1px solid var(--line); margin-left: 8px; }
+  .job { position: relative; padding: 0 0 48px 40px; }
+  .job::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--red); }
+  .job:last-child { padding-bottom: 0; }
+  .job .when { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; }
+  .job h3 { font-size: 22px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.3px; }
+  .job .org { color: var(--yellow); font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .job ul { list-style: none; display: grid; gap: 7px; max-width: 760px; }
+  .job li { color: var(--muted); font-size: 15px; padding-left: 18px; position: relative; }
+  .job li::before { content: "–"; position: absolute; left: 0; color: var(--red); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 64px; }
+  .edu { border: 1px solid var(--line); border-radius: 20px; padding: 28px; background: var(--surface); }
+  .edu h4 { font-size: 17px; font-weight: 800; }
+  .edu p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .certs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .cert { padding: 12px 18px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+  .cert small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+
+  /* Contact */
+  .contact { border-top: 1px solid var(--line); }
+  .contact-box {
+    background: var(--red); color: #fff; border-radius: 28px; padding: 64px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+  }
+  .contact-box h2 { color: #fff; margin-bottom: 14px; }
+  .contact-box p { color: rgba(255,255,255,0.85); max-width: 480px; }
+  .contact-list { display: grid; gap: 12px; }
+  .contact-list a {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #000; color: #fff; padding: 18px 22px; border-radius: 14px;
+    font-weight: 700; transition: color .2s;
+  }
+  .contact-list a:hover { color: var(--yellow); }
+  .contact-list a small { color: var(--muted); font-weight: 500; font-size: 13px; overflow-wrap: anywhere; text-align: right; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* Kubernetes explainer */
+  .k8s-block { margin-top: 72px; }
+  .k8s-block:first-of-type { margin-top: 0; }
+  .k8s-title { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .k8s-title .no { font-size: 13px; font-weight: 800; background: var(--yellow); color: #000; border-radius: 999px; padding: 3px 11px; }
+  .k8s-note { color: var(--muted); font-size: 15px; margin-bottom: 22px; max-width: 760px; }
+  .dbox { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 24px; overflow-x: auto; }
+  .dbox svg { width: 100%; min-width: 560px; height: auto; display: block; }
+  .dbox text { font-family: Inter, system-ui, sans-serif; }
+  .k-flow { stroke-dasharray: 6 8; animation: kdash 1s linear infinite; }
+  .k-flow.slow { animation-duration: 2s; }
+  @keyframes kdash { to { stroke-dashoffset: -14; } }
+  .mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--surface); }
+  .mini b { display: block; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .mini span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .live { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+  .live div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; background: var(--surface-2); font-size: 13px; color: var(--muted); }
+  .live strong { display: block; font-size: 24px; color: var(--text); font-weight: 900; font-variant-numeric: tabular-nums; }
+  .live-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .pods-demo { display: flex; gap: 10px; align-items: flex-end; height: 150px; }
+  .pod-col { flex: 1; height: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); animation: podon 8s ease-in-out infinite; animation-delay: calc(var(--i) * .4s); }
+  @keyframes podon { 0%, 15% { opacity: .15; } 30%, 65% { opacity: 1; background: var(--red); border-color: var(--red); } 80%, 100% { opacity: .15; } }
+  .chain { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; }
+  .chain span { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; background: var(--surface-2); font-size: 13px; font-weight: 700; }
+  .chain i { font-style: normal; color: var(--red); font-weight: 800; }
+  @media (max-width: 900px) {
+    .mini-grid, .mini-grid.three { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .mini-grid, .mini-grid.three { grid-template-columns: 1fr; }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero-grid, .split { grid-template-columns: 1fr; }
+    .hero-figure { max-width: 360px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .cards, .skill-grid, .edu-grid, .strengths { grid-template-columns: 1fr; }
+    .contact-box { grid-template-columns: 1fr; padding: 40px 28px; }
+    section { padding: 80px 0; }
+    .hero { padding: 80px 0 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="wordmark">E. Pradeep<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#cicd">CI/CD</a></li>
+      <li><a href="#kubernetes">Kubernetes</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn primary">Get in touch →</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Cloud &amp; DevOps Engineer · AWS · DevSecOps</span>
+          <h1>Infrastructure that ships itself, <span class="accent">securely.</span></h1>
+          <p class="lede">I'm E. Pradeep, a cloud and DevOps engineer in Chennai with seven years in IT across system administration, software testing and production support. I build AWS infrastructure, Terraform modules, Kubernetes platforms and CI/CD pipelines with security checks built in.</p>
+          <div class="cta">
+            <a href="#work" class="btn primary">View projects →</a>
+            <a href="#contact" class="btn">Contact me</a>
+          </div>
+        </div>
+
+        <svg class="figure hero-figure hero-in" viewBox="0 0 360 260" role="img" aria-label="Animated developer typing code on a laptop" style="--d: .3s">
+          <style>
+            .dev-bob { animation: bob 1.6s ease-in-out infinite; }
+            @keyframes bob { 50% { transform: translateY(-3px); } }
+            .dev-arm { transform-origin: 108px 146px; animation: type .5s ease-in-out infinite alternate; }
+            .dev-arm.b { animation-delay: .25s; }
+            @keyframes type { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+            .dev-line { transform-box: fill-box; transform-origin: left center; animation: codein 4s ease-in-out infinite; }
+            .dev-line.l2 { animation-delay: .4s; }
+            .dev-line.l3 { animation-delay: .8s; }
+            .dev-line.l4 { animation-delay: 1.2s; }
+            @keyframes codein { 0% { transform: scaleX(0); } 40%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+            .dev-cursor { animation: blink 1s steps(2) infinite; }
+            @keyframes blink { 50% { opacity: 0; } }
+            .dev-brace { animation: floaty 3s ease-in-out infinite; }
+            .dev-brace.b2 { animation-delay: 1.5s; }
+            @keyframes floaty { 0% { opacity: 0; transform: translateY(10px); } 30%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }
+          </style>
+          <!-- floating code symbols -->
+          <text class="dev-brace" x="28" y="64" fill="#ffd60a" font-family="monospace" font-size="22" font-weight="700">{ }</text>
+          <text class="dev-brace b2" x="290" y="50" fill="#ef2b2d" font-family="monospace" font-size="22" font-weight="700">&lt;/&gt;</text>
+          <!-- desk -->
+          <rect x="10" y="212" width="340" height="8" rx="4" fill="#1c1c1c"/>
+          <!-- laptop -->
+          <rect x="170" y="110" width="150" height="96" rx="8" fill="#0c0c0c" stroke="#ef2b2d" stroke-width="3"/>
+          <rect class="dev-line" x="186" y="126" width="110" height="6" rx="3" fill="#ffd60a"/>
+          <rect class="dev-line l2" x="186" y="142" width="80" height="6" rx="3" fill="#ef2b2d"/>
+          <rect class="dev-line l3" x="186" y="158" width="100" height="6" rx="3" fill="#e9e9e9"/>
+          <rect class="dev-line l4" x="186" y="174" width="60" height="6" rx="3" fill="#9a9a9a"/>
+          <rect class="dev-cursor" x="252" y="170" width="2" height="12" fill="#e9e9e9"/>
+          <rect x="158" y="206" width="174" height="6" rx="3" fill="#2a2a2a"/>
+          <!-- developer -->
+          <g class="dev-bob">
+            <path d="M62 128 Q92 116 122 128 L130 212 L58 212 Z" fill="#ef2b2d"/>
+            <circle cx="92" cy="98" r="22" fill="#e9e9e9"/>
+            <path d="M70 94 Q72 72 92 74 Q112 74 114 94 Q104 84 92 86 Q80 86 70 94Z" fill="#111"/>
+          </g>
+          <line class="dev-arm" x1="108" y1="146" x2="168" y2="184" stroke="#e9e9e9" stroke-width="9" stroke-linecap="round"/>
+          <line class="dev-arm b" x1="100" y1="150" x2="164" y2="192" stroke="#d4d4d4" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><strong>7 yrs</strong><small>IT experience across ops and delivery</small></div>
+        <div class="fact"><strong>AWS</strong><small>Solutions Architect, Associate</small></div>
+        <div class="fact"><strong>EKS</strong><small>Multi-environment platform</small></div>
+        <div class="fact"><strong>CI/CD</strong><small>Jenkins, Trivy, SonarQube, Docker</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>AWS</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>Trivy</span><span>Helm</span><span>ArgoCD</span><span>Prometheus</span><span>Linux</span>
+      <span>AWS</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>Trivy</span><span>Helm</span><span>ArgoCD</span><span>Prometheus</span><span>Linux</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap split">
+      <svg class="figure" viewBox="0 0 360 260" role="img" aria-label="Animated DevOps engineer pointing at a terminal with spinning gears">
+        <style>
+          .ops-gear { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite; }
+          .ops-gear.r { animation-duration: 4s; animation-direction: reverse; }
+          @keyframes spin { to { transform: rotate(360deg); } }
+          .ops-arm { transform-origin: 66px 142px; animation: point 2s ease-in-out infinite; }
+          @keyframes point { 50% { transform: rotate(-6deg); } }
+          .ops-ok { transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-in-out infinite; }
+          @keyframes pulse { 50% { transform: scale(1.4); opacity: .5; } }
+          .ops-cursor { animation: blink 1s steps(2) infinite; }
+        </style>
+        <!-- monitor -->
+        <rect x="170" y="50" width="172" height="124" rx="10" fill="#0c0c0c" stroke="#ffd60a" stroke-width="3"/>
+        <text x="184" y="80" font-family="monospace" font-size="12" fill="#e9e9e9">$ kubectl get pods</text>
+        <text x="184" y="100" font-family="monospace" font-size="12" fill="#22c55e">api-7f9c     Running</text>
+        <text x="184" y="118" font-family="monospace" font-size="12" fill="#22c55e">web-2b1d     Running</text>
+        <text x="184" y="136" font-family="monospace" font-size="12" fill="#e9e9e9">$ <tspan class="ops-cursor">_</tspan></text>
+        <circle class="ops-ok" cx="326" cy="66" r="5" fill="#22c55e"/>
+        <rect x="244" y="174" width="16" height="24" fill="#2a2a2a"/>
+        <rect x="222" y="196" width="60" height="6" rx="3" fill="#2a2a2a"/>
+        <!-- gears -->
+        <circle class="ops-gear" cx="120" cy="88" r="20" fill="none" stroke="#ef2b2d" stroke-width="10" stroke-dasharray="8 6"/>
+        <circle cx="120" cy="88" r="6" fill="#ef2b2d"/>
+        <circle class="ops-gear r" cx="150" cy="150" r="14" fill="none" stroke="#ffd60a" stroke-width="8" stroke-dasharray="5 5"/>
+        <circle cx="150" cy="150" r="4" fill="#ffd60a"/>
+        <!-- engineer -->
+        <circle cx="44" cy="96" r="20" fill="#e9e9e9"/>
+        <path d="M26 92 Q28 74 44 76 Q60 76 62 92 Q54 84 44 85 Q34 85 26 92Z" fill="#111"/>
+        <path d="M22 122 H66 L72 210 H16 Z" fill="#ffd60a"/>
+        <rect x="20" y="210" width="16" height="12" fill="#2a2a2a"/>
+        <rect x="40" y="210" width="16" height="12" fill="#2a2a2a"/>
+        <rect x="10" y="224" width="340" height="6" rx="3" fill="#1c1c1c"/>
+        <line class="ops-arm" x1="66" y1="142" x2="164" y2="112" stroke="#e9e9e9" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+
+      <div>
+        <p class="label">About</p>
+        <h2>Cloud and DevOps, with security built in.</h2>
+        <p class="body">Seven years in IT across system administration, software testing and production support gave me a practical view of what breaks in production. Today I focus on AWS infrastructure, Terraform, Kubernetes and CI/CD automation, and I bring DevSecOps checks into every stage.</p>
+        <div class="strengths">
+          <div>Infrastructure as Code<small>Modular, multi-environment Terraform</small></div>
+          <div>Container platforms<small>Docker, Kubernetes (EKS, kops), Helm, ArgoCD</small></div>
+          <div>Pipelines<small>Jenkins, GitHub, Maven, automated deployment</small></div>
+          <div>Security and reliability<small>Trivy, SonarQube, Prometheus, Grafana</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <p class="label">Selected work</p>
+      <h2>Personal projects</h2>
+      <p class="sub">Built to practise real DevOps work end to end, from code and containers to cloud deployment.</p>
+
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>South Kitch</h3>
+          <p>Cloud-native food ordering platform on AWS EKS.</p>
+          <ul>
+            <li>Microservices for auth, gateway, menu and order, built with Node.js and Express and backed by MySQL.</li>
+            <li>Modular Terraform for networking, EKS, RDS, ECR, security and monitoring across dev, staging and production.</li>
+            <li>Restricted public access to the EKS API endpoint, cutting CRITICAL Trivy findings (AWS-0040) from 3 to 0.</li>
+          </ul>
+          <div class="tags"><span class="tag">EKS</span><span class="tag">Terraform</span><span class="tag">Node.js</span><span class="tag">Trivy</span><span class="tag">S3</span></div>
+          <a class="link" href="https://github.com/pradee6/south-kitch" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <span class="num">02</span>
+          <h3>CI/CD Pipeline on Kubernetes</h3>
+          <p>An end-to-end pipeline from build to deployment, with quality and security gates.</p>
+          <ul>
+            <li>Build, code quality analysis and security scanning in one flow.</li>
+            <li>SonarQube and Trivy integrated, with the app containerised by Docker.</li>
+            <li>Automated deployment to a kops-provisioned Kubernetes cluster.</li>
+          </ul>
+          <div class="tags"><span class="tag">Jenkins</span><span class="tag">Maven</span><span class="tag">SonarQube</span><span class="tag">OWASP DC</span><span class="tag">kops</span></div>
+        </article>
+
+        <article class="card">
+          <span class="num">03</span>
+          <h3>3-Tier Web Application</h3>
+          <p>Apache frontend, Flask API and MySQL, containerised and deployed to Kubernetes.</p>
+          <ul>
+            <li>Each tier packaged as its own Docker image.</li>
+            <li>Deployed to Kubernetes through a Jenkins pipeline.</li>
+          </ul>
+          <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Jenkins</span><span class="tag">Flask</span></div>
+          <a class="link" href="https://github.com/pradee6/3-tier-project" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <span class="num">04</span>
+          <h3>AWS for Slow Learners</h3>
+          <p>A YouTube series of hands-on AWS tutorials, one topic per video.</p>
+          <ul>
+            <li>Windows and Linux EC2 servers, with RDP and PuTTY access.</li>
+            <li>Security groups, EBS volumes and snapshots, and S3 storage classes.</li>
+          </ul>
+          <div class="tags"><span class="tag">EC2</span><span class="tag">EBS</span><span class="tag">Security Groups</span><span class="tag">S3</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cicd" id="cicd">
+    <div class="wrap">
+      <p class="label">CI/CD in motion</p>
+      <h2>From commit to cluster</h2>
+      <p class="sub">Each change moves through the same stages, and a failed check stops the pipeline before it reaches the cluster.</p>
+
+      <div class="flow-wrap">
+        <div class="flow" aria-label="Animated CI/CD pipeline: commit, Jenkins, Maven build, SonarQube, Trivy, Docker image and Kubernetes deploy">
+          <div class="node" style="--i:0"><span class="n">01</span><b>GitHub</b><small>Commit</small></div>
+          <div class="node" style="--i:1"><span class="n">02</span><b>Jenkins</b><small>Pipeline starts</small></div>
+          <div class="node" style="--i:2"><span class="n">03</span><b>Maven</b><small>Build</small></div>
+          <div class="node" style="--i:3"><span class="n">04</span><b>SonarQube</b><small>Code quality</small></div>
+          <div class="node" style="--i:4"><span class="n">05</span><b>Trivy</b><small>Security scan</small></div>
+          <div class="node" style="--i:5"><span class="n">06</span><b>Docker</b><small>Image build</small></div>
+          <div class="node" style="--i:6"><span class="n">07</span><b>Kubernetes</b><small>Deploy</small></div>
+          <span class="flow-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p class="flow-caption">Stages used across my projects. Dependency checks with OWASP Dependency-Check run alongside the scans, and Prometheus and Grafana watch the result once it's live.</p>
+    </div>
+  </section>
+
+  <section class="k8s" id="kubernetes">
+    <div class="wrap">
+      <p class="label">Kubernetes, explained</p>
+      <h2>How a Kubernetes cluster works</h2>
+      <p class="sub">A visual guide to the parts of a cluster, how they talk to each other, and how a user's request reaches the app running inside it.</p>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">1</span>The cluster</div>
+        <p class="k8s-note">A cluster has a control plane that makes decisions and worker nodes that run your workloads. Each node's kubelet reports back to the API server.</p>
+        <div class="dbox">
+          <svg viewBox="0 0 720 300" role="img" aria-label="Kubernetes cluster with a control plane and two worker nodes">
+            <rect x="10" y="10" width="700" height="280" rx="20" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="6 6"/>
+            <text x="30" y="42" fill="#9a9a9a" font-size="12" font-weight="700" letter-spacing="2">KUBERNETES CLUSTER</text>
+            <rect x="40" y="62" width="260" height="210" rx="14" fill="#141414" stroke="#ffd60a" stroke-width="2"/>
+            <text x="60" y="92" fill="#ffd60a" font-size="13" font-weight="800">CONTROL PLANE</text>
+            <rect x="60" y="106" width="220" height="36" rx="8" fill="#0c0c0c" stroke="#ef2b2d" stroke-width="2"/>
+            <text x="170" y="129" fill="#f5f5f5" font-size="14" font-weight="700" text-anchor="middle">API Server</text>
+            <rect x="60" y="154" width="105" height="34" rx="8" fill="#0c0c0c" stroke="#333"/>
+            <text x="112" y="175" fill="#e9e9e9" font-size="12" text-anchor="middle">etcd</text>
+            <rect x="175" y="154" width="105" height="34" rx="8" fill="#0c0c0c" stroke="#333"/>
+            <text x="227" y="175" fill="#e9e9e9" font-size="12" text-anchor="middle">Scheduler</text>
+            <rect x="60" y="198" width="105" height="34" rx="8" fill="#0c0c0c" stroke="#333"/>
+            <text x="112" y="219" fill="#e9e9e9" font-size="11" text-anchor="middle">Controller Mgr</text>
+            <rect x="175" y="198" width="105" height="34" rx="8" fill="#0c0c0c" stroke="#333"/>
+            <text x="227" y="219" fill="#e9e9e9" font-size="11" text-anchor="middle">Cloud Ctrl Mgr</text>
+            <line class="k-flow" x1="300" y1="124" x2="360" y2="124" stroke="#ffd60a" stroke-width="2.5"/>
+            <rect x="340" y="62" width="340" height="210" rx="14" fill="#141414" stroke="#22c55e" stroke-width="2"/>
+            <text x="360" y="92" fill="#22c55e" font-size="13" font-weight="800">WORKER NODES</text>
+            <rect x="360" y="106" width="140" height="150" rx="10" fill="#0c0c0c" stroke="#333"/>
+            <text x="372" y="128" fill="#e9e9e9" font-size="12" font-weight="700">Node 1 · kubelet</text>
+            <rect x="372" y="140" width="116" height="40" rx="8" fill="#ef2b2d"/>
+            <text x="430" y="165" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Pod</text>
+            <rect x="372" y="192" width="116" height="40" rx="8" fill="#ef2b2d" opacity=".7"/>
+            <text x="430" y="217" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Pod</text>
+            <rect x="520" y="106" width="140" height="150" rx="10" fill="#0c0c0c" stroke="#333"/>
+            <text x="532" y="128" fill="#e9e9e9" font-size="12" font-weight="700">Node 2 · kubelet</text>
+            <rect x="532" y="140" width="116" height="40" rx="8" fill="#ef2b2d"/>
+            <text x="590" y="165" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Pod</text>
+            <rect x="532" y="192" width="116" height="40" rx="8" fill="#ef2b2d" opacity=".7"/>
+            <text x="590" y="217" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Pod</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">2</span>Control plane components</div>
+        <p class="k8s-note">The control plane holds the cluster's desired state. Only the API server reads and writes etcd; every other component works through the API server.</p>
+        <div class="dbox">
+          <svg viewBox="0 0 720 340" role="img" aria-label="Control plane components communicating through the API server">
+            <line class="k-flow" x1="200" y1="66" x2="318" y2="146" stroke="#ffd60a" stroke-width="2.5"/>
+            <line class="k-flow" x1="520" y1="66" x2="402" y2="146" stroke="#ffd60a" stroke-width="2.5"/>
+            <line class="k-flow" x1="200" y1="276" x2="318" y2="194" stroke="#ffd60a" stroke-width="2.5"/>
+            <line class="k-flow" x1="520" y1="276" x2="402" y2="194" stroke="#ffd60a" stroke-width="2.5"/>
+            <circle cx="360" cy="170" r="58" fill="#0c0c0c" stroke="#ef2b2d" stroke-width="3"/>
+            <text x="360" y="166" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">API</text>
+            <text x="360" y="186" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">Server</text>
+            <rect x="30" y="34" width="170" height="62" rx="12" fill="#141414" stroke="#333"/>
+            <text x="115" y="60" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">etcd</text>
+            <text x="115" y="80" fill="#9a9a9a" font-size="11" text-anchor="middle">cluster state store</text>
+            <rect x="520" y="34" width="170" height="62" rx="12" fill="#141414" stroke="#333"/>
+            <text x="605" y="60" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">Scheduler</text>
+            <text x="605" y="80" fill="#9a9a9a" font-size="11" text-anchor="middle">places pods on nodes</text>
+            <rect x="30" y="244" width="170" height="62" rx="12" fill="#141414" stroke="#333"/>
+            <text x="115" y="270" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">Controller Manager</text>
+            <text x="115" y="290" fill="#9a9a9a" font-size="11" text-anchor="middle">actual state to desired</text>
+            <rect x="520" y="244" width="170" height="62" rx="12" fill="#141414" stroke="#333"/>
+            <text x="605" y="270" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">Cloud Controller Mgr</text>
+            <text x="605" y="290" fill="#9a9a9a" font-size="11" text-anchor="middle">talks to cloud APIs</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">3</span>Worker node components</div>
+        <p class="k8s-note">Each worker node runs the kubelet, kube-proxy and a container runtime. The runtime starts the containers inside each Pod.</p>
+        <div class="dbox">
+          <svg viewBox="0 0 720 300" role="img" aria-label="Worker node with kubelet, kube-proxy, container runtime and pods">
+            <rect x="20" y="20" width="680" height="260" rx="18" fill="#0c0c0c" stroke="#22c55e" stroke-width="2"/>
+            <text x="40" y="50" fill="#22c55e" font-size="13" font-weight="800">WORKER NODE</text>
+            <rect x="40" y="66" width="220" height="200" rx="12" fill="#141414" stroke="#333"/>
+            <rect x="56" y="84" width="188" height="50" rx="8" fill="#0c0c0c" stroke="#ffd60a"/>
+            <text x="70" y="106" fill="#f5f5f5" font-size="14" font-weight="800">Kubelet</text>
+            <text x="70" y="124" fill="#9a9a9a" font-size="11">runs pods on this node</text>
+            <rect x="56" y="146" width="188" height="50" rx="8" fill="#0c0c0c" stroke="#ffd60a"/>
+            <text x="70" y="168" fill="#f5f5f5" font-size="14" font-weight="800">Kube-proxy</text>
+            <text x="70" y="186" fill="#9a9a9a" font-size="11">routes Service traffic</text>
+            <rect x="56" y="208" width="188" height="46" rx="8" fill="#0c0c0c" stroke="#ffd60a"/>
+            <text x="70" y="229" fill="#f5f5f5" font-size="14" font-weight="800">Container runtime</text>
+            <text x="70" y="246" fill="#9a9a9a" font-size="11">containerd or CRI-O</text>
+            <rect x="300" y="66" width="390" height="200" rx="12" fill="#141414" stroke="#333"/>
+            <line class="k-flow slow" x1="256" y1="110" x2="320" y2="110" stroke="#ffd60a" stroke-width="2.5"/>
+            <rect x="320" y="90" width="170" height="150" rx="14" fill="#0c0c0c" stroke="#ef2b2d" stroke-width="2"/>
+            <text x="335" y="114" fill="#ef2b2d" font-size="12" font-weight="800">POD</text>
+            <rect x="336" y="126" width="138" height="36" rx="6" fill="#1f2937"/>
+            <text x="405" y="148" fill="#e9e9e9" font-size="12" text-anchor="middle">container A</text>
+            <rect x="336" y="172" width="138" height="36" rx="6" fill="#1f2937"/>
+            <text x="405" y="194" fill="#e9e9e9" font-size="12" text-anchor="middle">container B</text>
+            <rect x="510" y="90" width="160" height="150" rx="14" fill="#0c0c0c" stroke="#ef2b2d" stroke-width="2"/>
+            <text x="525" y="114" fill="#ef2b2d" font-size="12" font-weight="800">POD</text>
+            <rect x="526" y="126" width="128" height="36" rx="6" fill="#1f2937"/>
+            <text x="590" y="148" fill="#e9e9e9" font-size="12" text-anchor="middle">container C</text>
+            <rect x="526" y="172" width="128" height="36" rx="6" fill="#1f2937"/>
+            <text x="590" y="194" fill="#e9e9e9" font-size="12" text-anchor="middle">log agent</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">4</span>Workloads</div>
+        <p class="k8s-note">You describe what should run, and Kubernetes keeps it running. Pick the workload type that matches the app.</p>
+        <div class="mini-grid">
+          <div class="mini"><b>Pod</b><span>The smallest deployable unit: one or more containers that share network and storage.</span></div>
+          <div class="mini"><b>Multiple containers</b><span>Helper containers, such as log agents, run beside the main app in the same Pod.</span></div>
+          <div class="mini"><b>Deployment</b><span>Manages stateless apps and handles rolling updates and rollbacks.</span></div>
+          <div class="mini"><b>ReplicaSet</b><span>Keeps a fixed number of identical Pods running.</span></div>
+          <div class="mini"><b>StatefulSet</b><span>Gives Pods stable names and storage, for databases and similar apps.</span></div>
+          <div class="mini"><b>DaemonSet</b><span>Runs one Pod on every node, for agents such as monitoring.</span></div>
+          <div class="mini"><b>Job</b><span>Runs a task until it completes successfully.</span></div>
+          <div class="mini"><b>CronJob</b><span>Creates Jobs on a schedule, like a cron task.</span></div>
+        </div>
+      </div>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">5</span>Networking and live user traffic</div>
+        <p class="k8s-note">A user's request enters through the Ingress, passes through the Ingress controller and a Service, and lands on one of the Pods behind it.</p>
+        <div class="dbox">
+          <svg viewBox="0 0 720 240" role="img" aria-label="Animated user request flowing through Ingress, Ingress controller, Service and Pods">
+            <line class="k-flow" x1="110" y1="146" x2="620" y2="146" stroke="#555" stroke-width="2"/>
+            <line class="k-flow" x1="580" y1="146" x2="620" y2="100" stroke="#555" stroke-width="2"/>
+            <line class="k-flow" x1="580" y1="146" x2="620" y2="192" stroke="#555" stroke-width="2"/>
+            <rect x="20" y="116" width="90" height="60" rx="12" fill="#141414" stroke="#333"/>
+            <text x="65" y="142" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">User</text>
+            <text x="65" y="160" fill="#9a9a9a" font-size="11" text-anchor="middle">browser</text>
+            <rect x="140" y="116" width="130" height="60" rx="12" fill="#141414" stroke="#ffd60a"/>
+            <text x="205" y="142" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">Ingress</text>
+            <text x="205" y="160" fill="#9a9a9a" font-size="11" text-anchor="middle">host and path rules</text>
+            <rect x="300" y="116" width="140" height="60" rx="12" fill="#141414" stroke="#ffd60a"/>
+            <text x="370" y="142" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">Ingress controller</text>
+            <text x="370" y="160" fill="#9a9a9a" font-size="11" text-anchor="middle">enforces the rules</text>
+            <rect x="470" y="116" width="110" height="60" rx="12" fill="#141414" stroke="#22c55e"/>
+            <text x="525" y="142" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">Service</text>
+            <text x="525" y="160" fill="#9a9a9a" font-size="11" text-anchor="middle">ClusterIP</text>
+            <rect x="620" y="86" width="84" height="28" rx="8" fill="#ef2b2d"/>
+            <text x="662" y="105" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Pod A</text>
+            <rect x="620" y="132" width="84" height="28" rx="8" fill="#ef2b2d"/>
+            <text x="662" y="151" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Pod B</text>
+            <rect x="620" y="178" width="84" height="28" rx="8" fill="#ef2b2d"/>
+            <text x="662" y="197" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Pod C</text>
+            <circle r="6" fill="#ffd60a"><animateMotion dur="4s" repeatCount="indefinite" path="M110 146 H620"/></circle>
+            <circle r="6" fill="#ffd60a"><animateMotion dur="4s" begin="1.33s" repeatCount="indefinite" path="M110 146 H620"/></circle>
+            <circle r="6" fill="#ffd60a"><animateMotion dur="4s" begin="2.66s" repeatCount="indefinite" path="M110 146 H620"/></circle>
+          </svg>
+          <div class="live">
+            <div>Requests served<strong id="k8s-requests">18,420</strong></div>
+            <div>Active visitors<strong id="k8s-visitors">48</strong></div>
+          </div>
+          <p class="live-note">The counters are simulated for illustration. Real visitor numbers need an analytics tool.</p>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><b>ClusterIP</b><span>A virtual IP that is reachable only inside the cluster. It is the default.</span></div>
+          <div class="mini"><b>NodePort</b><span>Opens a port on every node so traffic can reach the Service.</span></div>
+          <div class="mini"><b>LoadBalancer</b><span>Asks the cloud provider for an external load balancer.</span></div>
+          <div class="mini"><b>Ingress</b><span>HTTP and HTTPS routing rules based on host and path.</span></div>
+          <div class="mini"><b>Ingress Controller</b><span>The component that reads Ingress rules and routes traffic.</span></div>
+          <div class="mini"><b>CoreDNS</b><span>Cluster DNS, so Services can be found by name.</span></div>
+          <div class="mini"><b>CNI plugin</b><span>Gives each Pod an IP address and sets up pod networking.</span></div>
+          <div class="mini"><b>Pod and Service traffic</b><span>Pod-to-Pod and Service-to-Pod communication inside the cluster.</span></div>
+        </div>
+      </div>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">6</span>Storage</div>
+        <p class="k8s-note">A Pod asks for storage with a claim. A StorageClass tells the CSI driver to create an EBS volume, which becomes the Persistent Volume.</p>
+        <div class="dbox">
+          <svg viewBox="0 0 720 200" role="img" aria-label="Pod, PVC, StorageClass, CSI driver, PV and EBS volume flow">
+            <rect x="20" y="30" width="130" height="56" rx="12" fill="#141414" stroke="#333"/>
+            <text x="85" y="54" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">Pod</text>
+            <text x="85" y="73" fill="#9a9a9a" font-size="11" text-anchor="middle">mounts a volume</text>
+            <rect x="190" y="30" width="140" height="56" rx="12" fill="#141414" stroke="#ffd60a"/>
+            <text x="260" y="54" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">PVC</text>
+            <text x="260" y="73" fill="#9a9a9a" font-size="11" text-anchor="middle">storage request</text>
+            <rect x="370" y="30" width="150" height="56" rx="12" fill="#141414" stroke="#ffd60a"/>
+            <text x="445" y="54" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">StorageClass</text>
+            <text x="445" y="73" fill="#9a9a9a" font-size="11" text-anchor="middle">how to provision</text>
+            <rect x="560" y="30" width="140" height="56" rx="12" fill="#141414" stroke="#22c55e"/>
+            <text x="630" y="54" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">CSI driver</text>
+            <text x="630" y="73" fill="#9a9a9a" font-size="11" text-anchor="middle">talks to AWS</text>
+            <line class="k-flow" x1="150" y1="58" x2="190" y2="58" stroke="#ffd60a" stroke-width="2.5"/>
+            <line class="k-flow" x1="330" y1="58" x2="370" y2="58" stroke="#ffd60a" stroke-width="2.5"/>
+            <line class="k-flow" x1="520" y1="58" x2="560" y2="58" stroke="#22c55e" stroke-width="2.5"/>
+            <line class="k-flow" x1="260" y1="86" x2="260" y2="124" stroke="#ffd60a" stroke-width="2.5"/>
+            <line class="k-flow" x1="630" y1="86" x2="630" y2="124" stroke="#22c55e" stroke-width="2.5"/>
+            <rect x="190" y="124" width="140" height="50" rx="12" fill="#0c0c0c" stroke="#ffd60a"/>
+            <text x="260" y="146" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">PV</text>
+            <text x="260" y="163" fill="#9a9a9a" font-size="11" text-anchor="middle">bound to the claim</text>
+            <rect x="560" y="124" width="140" height="50" rx="12" fill="#0c0c0c" stroke="#22c55e"/>
+            <text x="630" y="146" fill="#f5f5f5" font-size="13" font-weight="800" text-anchor="middle">EBS volume</text>
+            <text x="630" y="163" fill="#9a9a9a" font-size="11" text-anchor="middle">AWS block storage</text>
+            <line class="k-flow slow" x1="330" y1="149" x2="560" y2="149" stroke="#555" stroke-width="2"/>
+            <text x="445" y="142" fill="#9a9a9a" font-size="11" text-anchor="middle">backed by</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">7</span>Configuration and security</div>
+        <p class="k8s-note">Settings and secrets stay outside the container image, and access rules decide who and what can change the cluster.</p>
+        <div class="mini-grid three">
+          <div class="mini"><b>ConfigMaps</b><span>Non-secret settings injected into Pods.</span></div>
+          <div class="mini"><b>Secrets</b><span>Sensitive values such as passwords and API keys.</span></div>
+          <div class="mini"><b>Service Accounts</b><span>Identities that Pods use when they call the API.</span></div>
+          <div class="mini"><b>RBAC</b><span>Roles and RoleBindings define who can do what.</span></div>
+          <div class="mini"><b>Network Policies</b><span>Control which Pods are allowed to talk to each other.</span></div>
+          <div class="mini"><b>Namespaces</b><span>Split one cluster into separate, isolated groups.</span></div>
+          <div class="mini"><b>Admission Controllers</b><span>Check or change requests before they are saved.</span></div>
+        </div>
+      </div>
+
+      <div class="k8s-block">
+        <div class="k8s-title"><span class="no">8</span>Autoscaling and monitoring</div>
+        <p class="k8s-note">Metrics show the load. The HPA adds Pods as load rises, the Cluster Autoscaler adds nodes when Pods no longer fit, and Prometheus and Grafana show what happens.</p>
+        <div class="dbox">
+          <div class="pods-demo" aria-label="Pods scaling up and down with load">
+            <div class="pod-col" style="--i:0"></div>
+            <div class="pod-col" style="--i:1"></div>
+            <div class="pod-col" style="--i:2"></div>
+            <div class="pod-col" style="--i:3"></div>
+            <div class="pod-col" style="--i:4"></div>
+            <div class="pod-col" style="--i:5"></div>
+          </div>
+          <div class="chain">
+            <span>Metrics Server</span><i>→</i><span>HPA: more Pods</span><i>→</i><span>Cluster Autoscaler: more nodes</span>
+          </div>
+          <div class="chain">
+            <span>Prometheus</span><i>→</i><span>Grafana dashboards</span>
+          </div>
+        </div>
+        <div class="mini-grid three">
+          <div class="mini"><b>HPA</b><span>Horizontal Pod Autoscaler: changes the number of Pods based on metrics.</span></div>
+          <div class="mini"><b>VPA</b><span>Vertical Pod Autoscaler: adjusts CPU and memory requests for Pods.</span></div>
+          <div class="mini"><b>Cluster Autoscaler</b><span>Adds or removes worker nodes as the cluster needs them.</span></div>
+          <div class="mini"><b>Metrics Server</b><span>Supplies live CPU and memory metrics to the autoscalers.</span></div>
+          <div class="mini"><b>Prometheus</b><span>Collects and stores metrics from the cluster and apps.</span></div>
+          <div class="mini"><b>Grafana</b><span>Turns Prometheus data into dashboards and alerts.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <p class="label">Skills</p>
+      <h2>What I work with</h2>
+      <p class="sub">Tools I've used in production support, personal projects and day-to-day operations.</p>
+
+      <div class="skill-grid">
+        <div class="skill-box">
+          <h3>Cloud</h3>
+          <ul>
+            <li>AWS: EC2, VPC, IAM, S3, RDS, EKS</li>
+            <li>ECR, ELB, Auto Scaling, Route 53</li>
+            <li>CloudFront, CloudWatch</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Infrastructure as Code</h3>
+          <ul>
+            <li>Terraform (modular, multi-environment)</li>
+            <li>Ansible</li>
+            <li>Python, Bash, YAML</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Containers</h3>
+          <ul>
+            <li>Docker</li>
+            <li>Kubernetes (EKS, kops)</li>
+            <li>Helm, ArgoCD</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>CI/CD</h3>
+          <ul>
+            <li>Jenkins, Maven</li>
+            <li>Git, GitHub</li>
+            <li>Automated build, test and deploy</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>DevSecOps and Monitoring</h3>
+          <ul>
+            <li>Trivy, SonarQube, OWASP Dependency-Check</li>
+            <li>Prometheus, Grafana, CloudWatch</li>
+            <li>IAM least privilege</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Systems and Applications</h3>
+          <ul>
+            <li>Linux administration, Windows Server, VMware</li>
+            <li>Nginx, Apache Tomcat, DNS, VPC design</li>
+            <li>Node.js, Express, REST APIs, MySQL</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="label">Experience</p>
+      <h2>Where I've worked</h2>
+      <p class="sub">From system administration to cloud and DevOps engineering.</p>
+
+      <div class="timeline">
+        <div class="job reveal">
+          <div class="when">APR 2026 – SEP 2026</div>
+          <h3>System Engineer – Cloud &amp; DevOps</h3>
+          <div class="org">The Zigma Technologies India Pvt. Ltd. · Chennai</div>
+          <ul>
+            <li>Provisioned and supported AWS infrastructure (VPC, EC2, S3, RDS) with IAM least-privilege practices.</li>
+            <li>Built and maintained Jenkins and GitHub-based CI/CD workflows for build, test and deployment.</li>
+            <li>Monitored system and application health with Prometheus and Grafana, and investigated incidents.</li>
+            <li>Supported Linux environments and worked with development teams in an Agile model.</li>
+          </ul>
+        </div>
+
+        <div class="job reveal">
+          <div class="when">JAN 2023 – MAR 2026</div>
+          <h3>Software Analyst</h3>
+          <div class="org">IND Innovation Pvt. Ltd. · Chennai</div>
+          <ul>
+            <li>On the Tamil Nadu Ease of Doing Business (TNEoDB) project, gathered requirements and prepared SRS, FRS and user manuals.</li>
+            <li>Supported end-to-end testing, UAT coordination and production issue resolution.</li>
+            <li>Investigated defects, coordinated fixes with engineering teams and supported helpdesk and production operations.</li>
+          </ul>
+        </div>
+
+        <div class="job reveal">
+          <div class="when">APR 2021 – DEC 2022</div>
+          <h3>QA Analyst</h3>
+          <div class="org">APM Terminals Pvt. Ltd. (Maersk Group) · Chennai</div>
+          <ul>
+            <li>Ran functional and regression testing of a Terminal Operating System against defined business workflows.</li>
+            <li>Logged, tracked and retested defects, and prepared test reports.</li>
+          </ul>
+        </div>
+
+        <div class="job reveal">
+          <div class="when">SEP 2019 – FEB 2021</div>
+          <h3>System Administrator</h3>
+          <div class="org">APM Terminals Pvt. Ltd. (Maersk Group) · Chennai</div>
+          <ul>
+            <li>Automated routine server maintenance and backups with Bash and Python scripts.</li>
+            <li>Supported VMware infrastructure, cluster migrations, performance monitoring and OS security patching.</li>
+            <li>Administered Linux servers and provided basic network support.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu reveal">
+          <h4>MBA, Operations Research</h4>
+          <p>Tamil Nadu Open University · 2023</p>
+        </div>
+        <div class="edu reveal">
+          <h4>Bachelor of Computer Applications (BCA)</h4>
+          <p>University of Madras · 2019</p>
+        </div>
+      </div>
+
+      <div class="certs">
+        <div class="cert reveal">AWS Certified Solutions Architect – Associate<small>Amazon Web Services · valid through Jul 2028</small></div>
+        <div class="cert reveal">AWS Cloud and DevOps Training<small>Green Technology, Chennai</small></div>
+        <div class="cert reveal">AI-DevOps Foundational Certification<small>Cloud, DevOps and Kubernetes · NSDC</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <p class="label" style="color:#fff;opacity:.8">Contact</p>
+          <h2>Let's build something reliable together.</h2>
+          <p>Open to Junior DevOps, AWS DevOps and Cloud Engineer roles, and to collaborating on automation and infrastructure projects.</p>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:pradeepmathew115@gmail.com">Email <small>pradeepmathew115@gmail.com</small></a>
+          <a href="https://linkedin.com/in/pradeepe1" target="_blank" rel="noopener">LinkedIn <small>linkedin.com/in/pradeepe1</small></a>
+          <a href="https://github.com/pradee6" target="_blank" rel="noopener">GitHub <small>github.com/pradee6</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 E. Pradeep · Chennai, India</span>
+    <span>Built with plain HTML, CSS and SVG</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Hero: staggered entrance on load
+  document.querySelectorAll('.eyebrow, h1, .lede, .cta, .facts').forEach(function (el, i) {
+    el.classList.add('hero-in');
+    el.style.setProperty('--d', (0.15 + i * 0.15) + 's');
+  });
+
+  // Sections and cards: reveal once when scrolled into view
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.label, h2, .sub, .card, .skill-box, .job, .edu, .cert, .contact-box, .split .body').forEach(function (el, i) {
+    el.classList.add('reveal');
+    el.style.setProperty('--d', ((i % 3) * 0.12) + 's');
+    io.observe(el);
+  });
+})();
+</script>
+<script>
+(function () {
+  var req = document.getElementById('k8s-requests');
+  var vis = document.getElementById('k8s-visitors');
+  if (!req || !vis) return;
+  var served = 18420, users = 48;
+  setInterval(function () {
+    served += 1 + Math.floor(Math.random() * 6);
+    users = Math.max(20, Math.min(90, users + Math.floor(Math.random() * 7) - 3));
+    req.textContent = served.toLocaleString('en-IN');
+    vis.textContent = users;
+  }, 1200);
+})();
+</script>
+</body>
+</html>
